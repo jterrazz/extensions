@@ -89,8 +89,9 @@ jobs:
 
       - name: Enforce no Git LFS
         run: |
-          # shellcheck disable=SC2016
-          git submodule foreach --quiet \
-            '[ ! -f .gitattributes ] || ! grep -q "filter=lfs" .gitattributes && [ ! -d .git/lfs ] || {
-              echo "LFS detected in $path" >&2 && exit 1
-            }'
+          git submodule foreach --quiet "
+            if { [ -f .gitattributes ] && grep -q 'filter=lfs' .gitattributes; } || [ -d .git/lfs ]; then
+              echo \"LFS detected in \$sm_path\" >&2
+              exit 1
+            fi
+          "
