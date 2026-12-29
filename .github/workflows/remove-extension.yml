@@ -24,7 +24,7 @@ jobs:
     steps:
       - name: Generate token
         id: generate-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.ZED_ZIPPY_APP_ID }}
           private-key: ${{ secrets.ZED_ZIPPY_APP_PRIVATE_KEY }}
@@ -35,12 +35,12 @@ jobs:
           permission-pull-requests: write
 
       - name: Checkout repo
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: pnpm/setup@5d160c5bc68a09337ad0d5654e237e03253b5879 # v1
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           version: 11
-          runtime: node@24.22.1
+          runtime: node@24.22.2
           cache: true
 
       - name: Remove extension
@@ -49,7 +49,7 @@ jobs:
           EXTENSION_ID: ${{ inputs.extension_id }}
 
       - name: Create pull request
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           token: ${{ steps.generate-token.outputs.token }}
           branch: remove-${{ inputs.extension_id }}
